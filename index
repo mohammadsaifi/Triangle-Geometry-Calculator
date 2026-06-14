@@ -1,0 +1,57 @@
+#include<stdio.h>
+#include<math.h>
+
+  struct points{
+    float x;
+    float y;
+  };
+float distance(struct points p1,struct points p2)
+{
+  float d;
+  d=sqrt(pow((p1.x-p2.x),2)+pow((p1.y-p2.y),2));
+  return d;
+}
+float pp(float x,float y,float z)
+{
+  float p=0;
+  p = x + y + z;
+  return p;
+}
+float area(float x,float y,float z,float s)
+{
+
+  s = s/2;
+  float area = sqrt(s*(s-x)*(s-y)*(s-z)); 
+
+  return area;
+}
+
+
+int main()
+{
+  struct points p1,p2,p3;
+  printf("Enter the coordinates of the first point: ");
+  scanf("%f %f",&p1.x,&p1.y);
+  printf("Enter the coordinates of the second point: ");
+  scanf("%f %f",&p2.x,&p2.y);
+  printf("Enter the coordinates of the third point: ");
+  scanf("%f %f",&p3.x,&p3.y);
+  float l1 = distance(p1,p2);
+  float l2 = distance(p1,p3);
+  float l3 = distance(p2,p3);
+  float perimeter = pp(l1,l2,l3);
+  printf("The perimeter of the triangle is: %f\n",perimeter);
+  if(l1+l2>=l3&&l3+l1>=l2&&l2+l3>=l1){
+  printf("the area of this shape is : %f",area(l1,l2,l3,perimeter));
+  }
+  else{
+    printf("these points do not form a triangle");
+  }
+
+
+
+
+
+
+  return 0;
+}
